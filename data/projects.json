@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-24T21:21:08.959Z",
+  "generated": "2026-11-26T20:15:02.380Z",
   "repos": {
     "vivarium": {
       "updated": "2026-10-20T09:03:50Z",
@@ -12,9 +12,9 @@
       "latest": "Update README.md"
     },
     "fret-driller": {
-      "updated": "2026-10-30T05:01:03Z",
-      "commits30d": 1,
-      "latest": "Jam: keys, key cycle, 23 tracks, 12 grooves, chord sounds, My tracks"
+      "updated": "2026-11-26T03:53:55Z",
+      "commits30d": 13,
+      "latest": "Jam: make the band's bass audible on laptop and TV speakers"
     },
     "rhythm-reader": {
       "updated": "2026-10-07T04:57:01Z",
