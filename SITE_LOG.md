@@ -66,3 +66,13 @@ Each update records where every source project stood, so the next update only lo
 - gamedev-studio-site: `2d267c2` (master), no new devlog posts.
 - Rhythm Reader `4a3d7f1`, isfl-football-sim `5949409`: no change.
 - All six Pages sites return 200.
+
+## 2026-12-05
+
+- Added to `site-update/2026-11-05` (PR #3, still open, stacked on #2) instead of opening another PR.
+- Fret Driller: `ff06f2c` (2026-11-25), live at /fret-driller/. The 10 hardening commits from 2026-11-02 are now pushed, plus `ff4b70c` (Jam first: song forms, called key changes, big screen, part mutes; drills and Stats under Practice) and `ff06f2c` (mid-range bass layer). Lead sentence now follows the README ("a backing band ... with fretboard drills on the side"); dropped the old Learn/Drill menu line. Added a Jam paragraph and a tests/hardening paragraph (139 tests, from `node --test`). Screenshot unchanged (still the Jam page).
+- Vivarium: `origin/main` still `f794f0e`; `claude/sweet-planck-lhh90j` still `1683c54` (vivarium PR #1 still open). No change.
+- NFL Predictor (private repo, public page only): `5d558d3` (2026-12-04), weekly refreshes and scores through week 13 only; REPORT.md and metrics_test.json still 2026-10-26, so no site change.
+- Asteroid Miner devlog (gamedev-studio-site): `2d267c2`, no new posts.
+- Rhythm Reader `4a3d7f1`, isfl-football-sim `5949409`: no change.
+- All six Pages sites return 200 and the site links to each.
