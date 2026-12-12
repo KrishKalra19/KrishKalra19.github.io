@@ -76,3 +76,13 @@ Each update records where every source project stood, so the next update only lo
 - Asteroid Miner devlog (gamedev-studio-site): `2d267c2`, no new posts.
 - Rhythm Reader `4a3d7f1`, isfl-football-sim `5949409`: no change.
 - All six Pages sites return 200 and the site links to each.
+
+## 2026-12-12
+
+- Added to `site-update/2026-11-05` (PR #3, still open, stacked on #2) instead of opening another PR.
+- Vivarium: `9d5f3cb` (2026-12-05) on `claude/sweet-planck-lhh90j` (vivarium PR #1 still open); `main` and the live game still `f794f0e`. Cycle 51 (`9d5f3cb`) resolved the MVT cue: visible-food quality carries 62–97% of the same animals' rich−poor difference in the leave decision, but hiding it barely changes GUDs, so most of the GUD habitat effect is the landscape. Replaced the "cue is still open" sentence. Stat 50 → 51 cycles (dropped "over three days", since cycle 51 ran a month later). Classroom bullet: per-method Field how-to text and Chromium/Firefox/WebKit at desktop and phone sizes (`1b56db7`). Date line now Nov – Dec 2026. Arena phone-scroll fix (`30d5651`) and the Q3/Q4 log entries (`3334e06`) not mentioned.
+- NFL Predictor (private repo, public page only): `4a34f5a` (2026-12-11). Public page gained a week-by-week live table of record and log-loss for the model, Vegas and Krish (`2c8ffaf`); added one sentence. REPORT.md and metrics_test.json still 2026-10-26, so held-out numbers unchanged. Latest picks_2026_wk14.json.
+- Fret Driller: `ff06f2c`, no change.
+- Asteroid Miner devlog (gamedev-studio-site): `2d267c2`, no new posts.
+- Rhythm Reader `4a3d7f1`, isfl-football-sim `5949409`: no change.
+- All six Pages sites return 200 and the site links to each.

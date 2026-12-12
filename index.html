@@ -385,12 +385,12 @@ footer .small { margin-top: 48px; font-size: 13px; color: var(--faint); }
     <div class="cols" id="vivarium-research">
       <div>
         <h3>From game to research instrument</h3>
-        <p class="mono">Nov 2026 · on a branch, not in the live build yet</p>
+        <p class="mono">Nov – Dec 2026 · on a branch, not in the live build yet</p>
         <p>Next I turned Vivarium into a tool for studying behaviour. Runs now replay bit-for-bit from a seed. Every animal's life, behaviour and feeding bouts can be logged. Experiments run headless in Node, with controls and paired seeds. Every new switch is off by default, and a fingerprint check confirms that default runs haven't changed by a single bit.</p>
         <div class="story">
           <div class="beat">
             <h4>Do evolved foragers follow the marginal value theorem?</h4>
-            <p>Foraging theory predicts that an animal should leave a patch earlier, with more food still on it, when the habitat around it is rich. <strong>The evolved brains do this, in every species</strong>: paired over six seeds, every 95% interval for rich-minus-poor excludes zero. A transplant test showed the response is plastic, not fixed. It's partly mechanical: an unevolved control already shows a noisy version in some worlds. Evolution made it reliable in every seed, and in howlers created it. They actively walk away from food that's still there, and predation risk doesn't make them more cautious, even right after they sense a threat. What tells them a habitat is rich is still open: visible food quality <em>can</em> drive leaving, but hiding it doesn't remove the effect.</p>
+            <p>Foraging theory predicts that an animal should leave a patch earlier, with more food still on it, when the habitat around it is rich. <strong>The evolved brains do this, in every species</strong>: paired over six seeds, every 95% interval for rich-minus-poor excludes zero. A transplant test showed the response is plastic, not fixed. It's partly mechanical: an unevolved control already shows a noisy version in some worlds. Evolution made it reliable in every seed, and in howlers created it. They actively walk away from food that's still there, and predation risk doesn't make them more cautious, even right after they sense a threat. The cue they use is visible food quality: with the same animals placed in both habitats, it carries 62–97% of the difference in their decision to leave. But hiding it barely changes how much food they leave behind, so most of the habitat effect on giving-up densities comes from the landscape, not from that decision.</p>
           </div>
           <div class="beat">
             <h4>A null result I kept</h4>
@@ -406,14 +406,14 @@ footer .small { margin-top: 48px; font-size: 13px; color: var(--faint); }
         <h3>A field-methods classroom</h3>
         <div class="stat-row" style="grid-template-columns:1fr 1fr;margin-top:0">
           <div class="stat"><b>4</b><span>field methods, each scored against ground truth no real field site has</span></div>
-          <div class="stat"><b>50</b><span>experiment cycles over three days, each logged with its result</span></div>
+          <div class="stat"><b>51</b><span>experiment cycles, each logged with its result</span></div>
           <div class="stat"><b>6</b><span>paired seeds behind the foraging result</span></div>
           <div class="stat"><b>0</b><span>bits changed in default runs (fingerprint-checked after every change)</span></div>
         </div>
         <ul class="list" style="margin-top:24px">
           <li><strong>The Field tab.</strong> Students practice <strong>focal sampling</strong> (graded with Cohen's κ and a confusion table that separates observer error from sampling error), <strong>scan sampling</strong>, and <strong>feeding trays</strong> that measure giving-up densities in rich and poor habitat, with a prediction made before the data comes in. <strong>Mark–recapture</strong> estimates population size and shows how a long gap between sessions breaks the closed-population assumption.</li>
           <li><strong>One link per class.</strong> A seeded class link gives every student the same world. A fixed-step clock keeps linked worlds identical across machines. Students export CSVs, and a class results page pools them into one answer.</li>
-          <li><strong>Ready to teach.</strong> One-page handouts with instructor answers for each method, and a quick-start that gets an instructor to a first lab in 10 minutes. Text meets WCAG AA contrast in both themes. The next step is one real classroom trial.</li>
+          <li><strong>Ready to teach.</strong> One-page handouts with instructor answers for each method, and a quick-start that gets an instructor to a first lab in 10 minutes. Text meets WCAG AA contrast in both themes, and every Field method has its own how-to text. It runs the same in Chromium, Firefox and WebKit (Safari's engine), at desktop and phone sizes. The next step is one real classroom trial.</li>
           <li><strong>Two sessions, one branch.</strong> A cloud Claude Code session ran the experiments while a local one built the classroom UI. A file-ownership table and a shared log kept them out of each other's way.</li>
         </ul>
       </div>
@@ -508,7 +508,7 @@ footer .small { margin-top: 48px; font-size: 13px; color: var(--faint); }
           <li><strong>Pregame roster ratings.</strong> Each player is rated by recency-weighted snap share, with a draft-pick prior for rookies, then summed over the active roster before kickoff. That's how injuries and roster turnover reach the model. Starting-QB features carried the most unique value.</li>
           <li><strong>Overfitting was the main problem.</strong> With about 250 features and only 2,000–3,000 training games, the first networks overfit within about five epochs. An L2 penalty and input dropout stabilized them, and after that the MLP tied logistic regression: the signal is mostly linear.</li>
           <li><strong>Runs itself every week.</strong> Scheduled jobs pull fresh nflverse data, rebuild the roster ratings, retrain all five models and publish new picks on Sunday, Tuesday and Thursday mornings, plus a Friday-evening run after the final injury reports. Each prediction freezes at kickoff, and the model only trains on weeks before the one it's predicting, so the live record can't be quietly revised.</li>
-          <li><strong>Me vs. the model vs. Vegas.</strong> I file my own probability for every game before kickoff, and the public page grades my picks next to the model's and Vegas's, so I find out whether my gut adds anything. Others can now sign in and file picks on the site too, and a leaderboard grades each person's log-loss against the model on the same games.</li>
+          <li><strong>Me vs. the model vs. Vegas.</strong> I file my own probability for every game before kickoff, and the public page grades my picks next to the model's and Vegas's, so I find out whether my gut adds anything. A week-by-week table shows each side's record and log-loss. Others can now sign in and file picks on the site too, and a leaderboard grades each person's log-loss against the model on the same games.</li>
           <li><strong>Ratings and playoff odds.</strong> A Kalman filter rates every team with an uncertainty band, and 10,000 simulations of the rest of the season give playoff, division and #1-seed odds on a weekly rankings page.</li>
           <li><strong>Tests that catch leaks.</strong> A leakage test suite checks that a week's features come out identical whether or not later results exist. It caught two league-wide averages that had been computed over the whole dataset, future seasons included. Both now use only earlier games. Re-scored, the held-out numbers barely moved (66.3% to 66.2%, log-loss 0.6242 to 0.6244), and the corrected figures are the ones shown here.</li>
           <li><strong>Scored once.</strong> Models were tuned on 2018–21 and evaluated a single time on 2022–26. Dev and held-out log-loss matched (0.623 vs. 0.624), so model selection didn't overfit.</li>
