@@ -37,3 +37,13 @@ Each update records where every source project stood, so the next update only lo
 - Asteroid Miner: `00c3a94` (2026-10-28) on `krish/overnight-2026-09-30`. Added two product beats (onboarding, design record) and refreshed engineering from updates 10-06 to 10-13 and DESIGN.md. Still not launched, no player numbers. Game screenshots are still from August.
 - Vivarium: `f794f0e`. Text already current as of 10-20; swapped in a Mixed-mode screenshot showing brains.
 - Fret Driller: `6e6fb3e`. Jam text already added 10-25; swapped in a Jam screenshot with the new theme.
+
+## 2026-12-21 (redesign)
+
+- Redesign: dropped the template look (pill buttons, chips, numbered labels, stat tiles, accent cards, three web fonts) for a plain single-column page in a system serif, with a dated "now" list and shorter first-person copy. Dark mode now follows the system setting; the toggle is gone.
+- Golden Reels (private repo): added. First commit 2026-12-06, published on Roblox 2026-12-17 (place 95141337160265). Screenshots from docs/marketing/shots.
+- Asteroid Miner: `afb4344` (2026-12-12). Marked on hold since November; cut to three paragraphs plus details.
+- NFL Predictor: `33df646` (2026-12-21). Added the live 2026 record from docs/data/live_log.csv, weeks 6–15: model 99/143, log-loss 0.592; Vegas 98/143, 0.588.
+- Fret Driller: `ff06f2c` (2026-11-25). Jam now 23 tracks, 12 grooves, any key, song forms, big-screen mode.
+- Vivarium: main unchanged since `f794f0e`; the research/classroom loop is on a branch, not mentioned.
+- Launch a Firework: mentioned in "now" only.
