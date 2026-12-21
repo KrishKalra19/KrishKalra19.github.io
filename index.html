@@ -107,6 +107,30 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule);
 
 <h3>projects</h3>
 
+<article id="nfl">
+  <h2>NFL Predictor</h2>
+  <div class="meta">Python · scikit-learn, PyTorch · Oct 2026–now</div>
+  <p>Win probabilities for every NFL game, using only what's known before kickoff. It's an ensemble of five models, with Vegas lines kept out as a benchmark rather than an input. It retrains itself a few times a week, and each prediction freezes at kickoff so the record can't be quietly fixed afterwards.</p>
+  <p>On 1,218 held-out games from 2022 through 2026 it picked 66.3% of winners, about a point behind Vegas. Since going live this season it's been about even with them:</p>
+  <table>
+    <tr><th>2026 live, weeks 6–15</th><th>right</th><th>log-loss</th></tr>
+    <tr><td>Model</td><td>99 of 143</td><td>0.592</td></tr>
+    <tr><td>Vegas</td><td>98 of 143</td><td>0.588</td></tr>
+  </table>
+  <p>I also enter my own probability for every game, and the site grades me next to both.</p>
+  <p class="small"><a href="https://krishkalra19.github.io/nfl-predictor/">this week's picks</a></p>
+</article>
+
+<article id="vivarium">
+  <h2>Vivarium</h2>
+  <div class="meta">Browser · JavaScript, Three.js · Sept 2026–now · solo <span class="live" data-repo="vivarium" hidden></span></div>
+  <figure><img src="img/viv-brains3d.jpg" alt="Vivarium 3D jungle view beside a panel comparing brain and instinct animals" data-cap="Brain and instinct lineages competing in one world"></figure>
+  <p>An Amazon ecosystem simulation with eight species. Every animal has a small heritable genome, and nothing is scripted: population cycles, predator–prey swings and extinctions just happen. It also has an Arena mode where sixteen animals fight in a shrinking ring and you bet on a winner before the match.</p>
+  <p>The part I'm proudest of is the evolved brains. Any species can swap its hand-written instincts for a small neural network whose weights are its genes. There's no training, only survival. In a head-to-head world, evolved agouti brains ended up as 86% of the agouti population. Predator brains learned to over-hunt and wiped out their prey within a few minutes, so I made lunges expensive and misses tiring, and restraint started to get selected.</p>
+  <p>The engine never calls <code>Math.random</code>, so a seed always replays the same world. That's what makes the arena odds (200 simulated matches before each real one), the replays, and headless testing possible.</p>
+  <p class="small"><a href="https://krishkalra19.github.io/vivarium/">play it</a> · <a href="https://github.com/KrishKalra19/vivarium">source</a></p>
+</article>
+
 <article id="golden-reels">
   <h2>Golden Reels</h2>
   <div class="meta">Roblox · Luau · Dec 2026 · two developers, two Claude Code agents</div>
@@ -130,6 +154,15 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule);
   <p class="small"><a href="https://www.roblox.com/games/95141337160265">play on roblox</a> · <a href="https://krishkalra19.github.io/gamedev-studio-site/#/projects/golden-reels">devlog</a></p>
 </article>
 
+<article id="music">
+  <h2>Fret Driller and Rhythm Reader</h2>
+  <div class="meta">Browser · vanilla JS, Web Audio · Oct 2026–now · solo <span class="live" data-repo="fret-driller" hidden></span></div>
+  <figure><img src="img/fret-jam.jpg" alt="Fretboard lighting up chord tones over a backing track" data-cap="Fret Driller's Jam page"></figure>
+  <p>Two practice tools I made for my own guitar playing. <a href="https://krishkalra19.github.io/fret-driller/">Fret Driller</a> drills the fretboard (find a note, name a note, scales, sequences) and keeps per-fret accuracy so it can quiz your weak spots more. It has a bass mode too. The page I use most is Jam: a synthesized band plays one of 23 tracks across 12 grooves, in any key, while the neck lights up the current chord's tones. Lately I added song forms, called key changes and a big-screen mode for playing along on a TV.</p>
+  <p><a href="rhythm-reader/">Rhythm Reader</a> is for sight-reading rhythms. You type a bar in shorthand like <code>q q [e e e] h.</code>, it engraves it like a method book, and plays it back with the count written under each note.</p>
+  <p class="small"><a href="https://github.com/KrishKalra19/fret-driller">fret driller source</a> · <a href="https://github.com/KrishKalra19/rhythm-reader">rhythm reader source</a></p>
+</article>
+
 <article id="asteroid-miner">
   <h2>Asteroid Miner</h2>
   <div class="meta">Roblox · Luau, Rojo · Summer–Fall 2026 · team lead, four people · on hold</div>
@@ -151,45 +184,12 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule);
   </div>
 </article>
 
-<article id="vivarium">
-  <h2>Vivarium</h2>
-  <div class="meta">Browser · JavaScript, Three.js · Sept 2026–now · solo <span class="live" data-repo="vivarium" hidden></span></div>
-  <figure><img src="img/viv-brains3d.jpg" alt="Vivarium 3D jungle view beside a panel comparing brain and instinct animals" data-cap="Brain and instinct lineages competing in one world"></figure>
-  <p>An Amazon ecosystem simulation with eight species. Every animal has a small heritable genome, and nothing is scripted: population cycles, predator–prey swings and extinctions just happen. It also has an Arena mode where sixteen animals fight in a shrinking ring and you bet on a winner before the match.</p>
-  <p>The part I'm proudest of is the evolved brains. Any species can swap its hand-written instincts for a small neural network whose weights are its genes. There's no training, only survival. In a head-to-head world, evolved agouti brains ended up as 86% of the agouti population. Predator brains learned to over-hunt and wiped out their prey within a few minutes, so I made lunges expensive and misses tiring, and restraint started to get selected.</p>
-  <p>The engine never calls <code>Math.random</code>, so a seed always replays the same world. That's what makes the arena odds (200 simulated matches before each real one), the replays, and headless testing possible.</p>
-  <p class="small"><a href="https://krishkalra19.github.io/vivarium/">play it</a> · <a href="https://github.com/KrishKalra19/vivarium">source</a></p>
-</article>
-
-<article id="nfl">
-  <h2>NFL Predictor</h2>
-  <div class="meta">Python · scikit-learn, PyTorch · Oct 2026–now</div>
-  <p>Win probabilities for every NFL game, using only what's known before kickoff. It's an ensemble of five models, with Vegas lines kept out as a benchmark rather than an input. It retrains itself a few times a week, and each prediction freezes at kickoff so the record can't be quietly fixed afterwards.</p>
-  <p>On 1,218 held-out games from 2022 through 2026 it picked 66.3% of winners, about a point behind Vegas. Since going live this season it's been about even with them:</p>
-  <table>
-    <tr><th>2026 live, weeks 6–15</th><th>right</th><th>log-loss</th></tr>
-    <tr><td>Model</td><td>99 of 143</td><td>0.592</td></tr>
-    <tr><td>Vegas</td><td>98 of 143</td><td>0.588</td></tr>
-  </table>
-  <p>I also enter my own probability for every game, and the site grades me next to both.</p>
-  <p class="small"><a href="https://krishkalra19.github.io/nfl-predictor/">this week's picks</a></p>
-</article>
-
 <article id="football">
   <h2>ISFL Football GM</h2>
   <div class="meta">Java, then React · 2023–2026 · solo <span class="live" data-repo="isfl-football-sim" hidden></span></div>
   <figure><img src="img/football-roster.jpg" alt="Roster screen with pixel-art players, ratings and salary cap" data-cap="Roster, contracts and the cap" style="aspect-ratio:16/9;object-fit:cover;object-position:top"></figure>
   <p>A franchise-mode football GM game I first wrote in Java in high school. Over three years it picked up aging curves, contracts and a salary cap, and an NFL-style schedule. This summer I rebuilt it as a web game with a scouted draft, trades, injuries, hidden potential, playoffs, awards, a Hall of Fame, and the chance to get fired.</p>
   <p class="small"><a href="https://krishkalra19.github.io/isfl-football-sim/">play it</a> · <a href="https://github.com/KrishKalra19/isfl-football-sim">source</a> · <a href="https://github.com/KrishKalra19/FOOTBALLGM">java original</a></p>
-</article>
-
-<article id="music">
-  <h2>Fret Driller and Rhythm Reader</h2>
-  <div class="meta">Browser · vanilla JS, Web Audio · Oct 2026–now · solo <span class="live" data-repo="fret-driller" hidden></span></div>
-  <figure><img src="img/fret-jam.jpg" alt="Fretboard lighting up chord tones over a backing track" data-cap="Fret Driller's Jam page"></figure>
-  <p>Two practice tools I made for my own guitar playing. <a href="https://krishkalra19.github.io/fret-driller/">Fret Driller</a> drills the fretboard (find a note, name a note, scales, sequences) and keeps per-fret accuracy so it can quiz your weak spots more. It has a bass mode too. The page I use most is Jam: a synthesized band plays one of 23 tracks across 12 grooves, in any key, while the neck lights up the current chord's tones. Lately I added song forms, called key changes and a big-screen mode for playing along on a TV.</p>
-  <p><a href="rhythm-reader/">Rhythm Reader</a> is for sight-reading rhythms. You type a bar in shorthand like <code>q q [e e e] h.</code>, it engraves it like a method book, and plays it back with the count written under each note.</p>
-  <p class="small"><a href="https://github.com/KrishKalra19/fret-driller">fret driller source</a> · <a href="https://github.com/KrishKalra19/rhythm-reader">rhythm reader source</a></p>
 </article>
 
 <h3 id="experience">work</h3>
