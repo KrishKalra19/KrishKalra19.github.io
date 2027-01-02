@@ -4,623 +4,224 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krish Kalra</title>
-<meta name="description" content="Krish Kalra — Boston College CS '27. Games, simulations and tools: Asteroid Miner, Vivarium, ISFL Football GM, Rhythm Reader, NFL Predictor.">
+<meta name="description" content="Krish Kalra, CS at Boston College ('27). Roblox games, simulations, music tools and an NFL model.">
 <meta property="og:title" content="Krish Kalra">
-<meta property="og:description" content="Games, simulations and tools — and the calls behind them.">
-<meta property="og:image" content="img/cover.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23FFF7ED'%3EK%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:description" content="Roblox games, simulations, music tools and an NFL model.">
+<meta property="og:image" content="img/gr-premiere.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23222'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23fff'%3Ek%3C/text%3E%3C/svg%3E">
 <style>
 :root {
-  --bg: #FAF8F4;
-  --surface: #FFFFFF;
-  --ink: #1A1714;
-  --muted: #6B645B;
-  --faint: #A39B90;
-  --line: #E7E1D8;
-  --accent: #C2410C;
-  --accent-soft: #FDEBDD;
-  --shadow: 0 1px 2px rgba(40,30,20,.06), 0 8px 24px rgba(40,30,20,.06);
-  --display: "Fraunces", Georgia, serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  color-scheme: light;
+  --bg: #fffef9; --ink: #222; --soft: #555; --faint: #8a8a85; --rule: #e4e2da;
+  --link: #1f4e99; --mark: #fff1b8;
+  color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121110; --surface: #1B1A18; --ink: #EDE8E1; --muted: #A69E93; --faint: #6E675E;
-    --line: #2C2926; --accent: #F28A4B; --accent-soft: #3A2316;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
-    color-scheme: dark;
-  }
+  :root { --bg: #161615; --ink: #e6e4de; --soft: #b3b0a8; --faint: #7d7a73; --rule: #33322f; --link: #8fb4ee; --mark: #4a3f12; }
 }
-:root[data-theme="dark"] {
-  --bg: #121110; --surface: #1B1A18; --ink: #EDE8E1; --muted: #A69E93; --faint: #6E675E;
-  --line: #2C2926; --accent: #F28A4B; --accent-soft: #3A2316;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
-  color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
+main { max-width: 700px; margin: 0 auto; padding: 56px 22px 80px; }
+a { color: var(--link); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; }
+h1 { font-size: 30px; margin: 0 0 6px; font-weight: 700; }
+h2 { font-size: 23px; margin: 0; font-weight: 700; }
+h3 { font-size: 13px; font-family: ui-monospace, Consolas, monospace; font-weight: 400; text-transform: lowercase;
+  letter-spacing: .02em; color: var(--faint); margin: 64px 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+p { margin: 0 0 14px; }
+.small, .meta { font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; color: var(--faint); }
+.meta { margin: 2px 0 14px; }
+.intro p { color: var(--ink); }
+.intro .links { margin-top: 10px; }
+.links a + a::before { content: "·"; color: var(--faint); display: inline-block; margin: 0 9px 0 0; text-decoration: none; }
+.links a { margin-right: 9px; }
 
-/* nav */
-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-nav .brand { font-family: var(--display); font-weight: 600; font-size: 19px; text-decoration: none; margin-right: auto; }
-nav a.link { text-decoration: none; font-size: 14px; color: var(--muted); }
-nav a.link:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font: 500 14px var(--body); text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: border-color .15s, transform .15s; cursor: pointer; }
-.btn:hover { border-color: var(--ink); }
-.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn.primary:hover { transform: translateY(-1px); }
-.btn svg { width: 15px; height: 15px; }
-#theme { width: 36px; height: 36px; padding: 0; justify-content: center; }
+/* now list */
+dl.now { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 8px 14px; }
+dl.now dt { font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; color: var(--faint); padding-top: 3px; }
+dl.now dd { margin: 0; }
 
-/* hero */
-.hero { padding: 88px 0 56px; }
-.hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -.02em; margin: 14px 0 22px; max-width: 14ch; }
-.hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
-.hero p.lede { font-size: 19px; color: var(--muted); max-width: 60ch; margin: 0 0 30px; }
-.hero p.lede strong { color: var(--ink); font-weight: 500; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+article { margin: 0 0 56px; }
+figure { margin: 4px 0 16px; }
+figure img { width: 100%; border: 1px solid var(--rule); cursor: zoom-in; }
+figcaption { font-size: 14px; color: var(--faint); margin-top: 5px; font-style: italic; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two figure { margin: 0 0 16px; }
+.two img { aspect-ratio: 4/3; object-fit: cover; }
+ul { padding-left: 20px; margin: 0 0 14px; }
+li { margin-bottom: 8px; color: var(--soft); }
+li b { color: var(--ink); font-weight: 600; }
+details { margin: 0 0 14px; }
+summary { cursor: pointer; color: var(--soft); font-size: 16px; }
+summary:hover { color: var(--ink); }
+details[open] summary { margin-bottom: 12px; }
+code { font-size: 15px; }
+mark { background: var(--mark); color: inherit; padding: 0 2px; }
+.live { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--faint); }
 
-/* index strip */
-.index { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 96px; }
-.index a { background: var(--surface); padding: 18px 20px; text-decoration: none; transition: background .15s; }
-.index a:hover { background: var(--accent-soft); }
-.index b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; margin: 4px 0 2px; }
-.index span.d { font-size: 13.5px; color: var(--muted); line-height: 1.45; display: block; }
+table { border-collapse: collapse; font-size: 15.5px; margin: 6px 0 16px; }
+th, td { text-align: left; padding: 4px 22px 4px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th { font-weight: 400; color: var(--faint); font-size: 14px; }
 
-/* project sections */
-section.project { padding: 0 0 104px; }
-.phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-bottom: 8px; }
-.num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
-h2 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -.015em; line-height: 1.1; margin: 0; }
-.tagline { font-family: var(--display); font-style: italic; font-size: 21px; color: var(--muted); margin: 6px 0 22px; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.chip { font: 500 12.5px var(--body); padding: 4px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
-.chip.status { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.chip.status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 7px; vertical-align: 1px; }
+.jobs { margin: 0; padding: 0; list-style: none; }
+.jobs li { color: var(--ink); margin-bottom: 18px; }
+.jobs .when { display: block; }
+.jobs p { color: var(--soft); margin: 4px 0 0; font-size: 16.5px; }
 
-.hero-shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
-.hero-shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: zoom-in; }
-.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; margin-top: 40px; }
-.cols p { margin: 0 0 16px; }
-.cols h3 { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 14px; }
-.story { display: grid; gap: 22px; }
-.beat { border-left: 2px solid var(--accent); padding-left: 18px; }
-.beat h4 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 0 0 6px; }
-.beat p { margin: 0; color: var(--muted); }
-.beat p strong { color: var(--ink); font-weight: 600; }
-ul.list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; }
-ul.list li { padding-left: 20px; position: relative; color: var(--muted); font-size: 15px; }
-ul.list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1.5px; background: var(--accent); }
-ul.list li strong { color: var(--ink); font-weight: 600; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); }
 
-.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 0; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-.stat b { display: block; font-family: var(--display); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--ink); }
-.stat span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
-
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
-.gallery figure { margin: 0; }
-.gallery img { border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; width: 100%; border: 1px solid var(--line); cursor: zoom-in; transition: transform .2s; }
-.gallery img:hover { transform: translateY(-2px); }
-.gallery figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
-
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.pair .hero-shot img { aspect-ratio: 16/10; }
-
-/* timeline */
-.timeline { position: relative; margin: 8px 0 24px; padding-left: 22px; }
-.timeline::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1.5px; background: var(--line); }
-.tl { position: relative; padding-bottom: 18px; }
-.tl::before { content: ""; position: absolute; left: -22px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--faint); }
-.tl.now::before { border-color: var(--accent); background: var(--accent); }
-.tl .when { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.tl b { display: block; font-weight: 600; margin: 1px 0 2px; }
-.tl p { margin: 0; font-size: 14.5px; color: var(--muted); }
-
-/* live repo activity, filled from data/projects.json */
-.chip.live { font-family: var(--mono); font-size: 12px; }
-.live-line { font: 12.5px var(--mono); color: var(--muted); }
-.live-line i, .chip.live i { font-style: normal; color: var(--ink); }
-
-/* calibration table */
-table.calib { width: 100%; border-collapse: collapse; font-size: 14px; margin: 24px 0 0; }
-table.calib caption { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: left; margin-bottom: 10px; }
-table.calib th, table.calib td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; }
-table.calib th:first-child, table.calib td:first-child { text-align: left; }
-table.calib th { font: 500 12px var(--mono); color: var(--muted); }
-table.calib td { color: var(--muted); font-variant-numeric: tabular-nums; }
-table.calib td:last-child { color: var(--ink); font-weight: 600; }
-
-/* music duo */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-.card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.card h3 { font-family: var(--display); font-size: 26px; font-weight: 600; margin: 0; }
-.card p { margin: 0; color: var(--muted); font-size: 15px; }
-.card p strong { color: var(--ink); font-weight: 600; }
-.card .links { margin-top: auto; padding-top: 8px; }
-.card img { aspect-ratio: 16/9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); cursor: zoom-in; }
-.fret { position: relative; aspect-ratio: 16/9; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #3B2A1C, #2A1D13); overflow: hidden; }
-.fret svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fret .wip { position: absolute; top: 14px; left: 14px; }
-
-/* experience / about */
-.section-title { display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px; }
-.exp { display: grid; gap: 0; border-top: 1px solid var(--line); margin-bottom: 104px; }
-.exp-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.exp-row .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
-.exp-row h3 { font-size: 18px; font-weight: 600; margin: 0; }
-.exp-row .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
-.exp-row p { margin: 0; font-size: 15px; color: var(--muted); max-width: 70ch; }
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 104px; }
-.about p { margin: 0 0 14px; color: var(--muted); }
-.about p strong { color: var(--ink); font-weight: 600; }
-.facts { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.facts dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 3px; }
-.facts dd { margin: 0; }
-
-footer { border-top: 1px solid var(--line); padding: 64px 0 48px; }
-footer h2 { margin-bottom: 14px; }
-footer p { color: var(--muted); max-width: 52ch; margin: 0 0 24px; }
-footer .small { margin-top: 48px; font-size: 13px; color: var(--faint); }
-
-/* lightbox */
-#lb { position: fixed; inset: 0; z-index: 50; background: rgba(10,9,8,.9); display: none; align-items: center; justify-content: center; padding: 24px; flex-direction: column; gap: 12px; cursor: zoom-out; }
+#lb { position: fixed; inset: 0; z-index: 9; background: rgba(12,12,11,.92); display: none; align-items: center;
+  justify-content: center; flex-direction: column; gap: 10px; padding: 20px; cursor: zoom-out; }
 #lb.open { display: flex; }
-#lb img { max-height: 84vh; max-width: min(1400px, 100%); border-radius: 8px; }
-#lb p { color: #D8D2CA; font-size: 14px; margin: 0; text-align: center; }
+#lb img { max-height: 86vh; max-width: min(1400px, 100%); }
+#lb p { color: #ccc; font-size: 15px; margin: 0; }
 
-@media (max-width: 860px) {
-  .index { grid-template-columns: 1fr 1fr; }
-  .index a:last-child:nth-child(odd) { grid-column: span 2; }
-  .cols, .about, .duo, .pair { grid-template-columns: 1fr; gap: 32px; }
-  .gallery { grid-template-columns: 1fr 1fr; }
-  .exp-row { grid-template-columns: 1fr; gap: 6px; }
-  nav a.link.opt { display: none; }
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  main { padding-top: 36px; }
+  .two { grid-template-columns: 1fr; }
+  dl.now { grid-template-columns: 1fr; gap: 0 0; }
+  dl.now dd { margin-bottom: 12px; }
 }
-@media (max-width: 520px) {
-  .wrap { padding: 0 16px; }
-  .hero { padding: 56px 0 40px; }
-  .index { grid-template-columns: 1fr; }
-  .index a:last-child:nth-child(odd) { grid-column: auto; }
-  .stat-row { grid-template-columns: 1fr; }
-  nav .wrap { gap: 14px; }
-  .facts div { grid-template-columns: 1fr; gap: 2px; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
+<main>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">Krish Kalra</a>
-    <a class="link" href="#work">Work</a>
-    <a class="link opt" href="#experience">Experience</a>
-    <a class="link opt" href="#about">About</a>
-    <a class="btn" href="resume.pdf?v=2026-10-25" target="_blank" rel="noopener">Resume</a>
-    <button class="btn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
+<section class="intro">
+  <h1>Krish Kalra</h1>
+  <p>I'm a senior at Boston College studying computer science, with minors in finance and philosophy. I've interned at Northrop Grumman the last two summers. Outside class I mostly make games: right now that's Roblox games with a friend under the name 99R Studios.</p>
+  <p>Below is what I've built and what I learned building it. I'm looking for product and software roles after I graduate in May 2027.</p>
+  <div class="links small">
+    <a href="mailto:krishkalra.119@gmail.com">email</a><a href="https://github.com/KrishKalra19">github</a><a href="https://www.linkedin.com/in/krish-kalra-890222288/">linkedin</a><a href="resume.pdf?v=2026-10-25">resume (pdf)</a>
   </div>
-</nav>
+</section>
 
-<main id="top">
-<div class="wrap">
+<h3>now</h3>
+<dl class="now">
+  <dt>Dec 2026</dt><dd>Released <a href="#golden-reels">Golden Reels</a>, a movie-studio tycoon on Roblox, eleven days after the first commit.</dd>
+  <dt>Dec 2026</dt><dd>Starting a one-small-game-a-week run with the same partner. The first one, a fireworks game, is half built.</dd>
+  <dt>Fall 2026</dt><dd>Wrapped up a semester as a TA for Computer Networks and a student leader for Complex Problems. My NFL model has been making live picks since week 6.</dd>
+</dl>
 
-  <header class="hero">
-    <div class="mono">Boston College · Computer Science · Class of 2027</div>
-    <h1>I build games, simulations and tools, <em>then decide what to cut.</em></h1>
-    <p class="lede">I'm a CS senior with minors in finance and philosophy. I've spent two summers at <strong>Northrop Grumman</strong>, and I'm leading a four-person team shipping a Roblox game. Below are the projects I'm proudest of, along with the product calls behind them.</p>
-    <div class="actions">
-      <a class="btn primary" href="#work">See the work ↓</a>
-      <a class="btn" href="resume.pdf?v=2026-10-25" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="https://github.com/KrishKalra19" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/krish-kalra-890222288/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </header>
+<h3>projects</h3>
 
-  <div class="index" id="work">
-    <a href="#asteroid-miner"><span class="mono">01 · Roblox · Team lead</span><b>Asteroid Miner</b><span class="d">A multiplayer space-mining game, and a lesson in cutting scope.</span></a>
-    <a href="#vivarium"><span class="mono">02 · Browser sim</span><b>Vivarium</b><span class="d">An evolving jungle ecosystem with evolvable brains, now a research and teaching instrument, plus a sixteen-animal arena.</span></a>
-    <a href="#football"><span class="mono">03 · Java → React</span><b>ISFL Football GM</b><span class="d">A franchise-mode GM game I've rebuilt over three years.</span></a>
-    <a href="#music"><span class="mono">04 · Music tools</span><b>Rhythm Reader &amp; Fret Driller</b><span class="d">Practice tools I built for my own playing.</span></a>
-    <a href="#nfl"><span class="mono">05 · Python · ML</span><b>NFL Predictor</b><span class="d">Win probabilities for every game, measured against Vegas.</span></a>
+<article id="nfl">
+  <h2>NFL Predictor</h2>
+  <div class="meta">Python · scikit-learn, PyTorch · Oct 2026–now</div>
+  <figure><img src="img/nfl-docket.jpg" alt="Game cards for week 15 of 2026 showing the model's pick, confidence, reasons and a WON or LOST stamp" data-cap="Week 15 of 2026 on the live site: each game's pick, confidence and reasons, stamped after the final score"></figure>
+  <p>Win probabilities for every NFL game, using only what's known before kickoff. It's an ensemble of five models, with Vegas lines kept out as a benchmark rather than an input. It retrains itself a few times a week, and each prediction freezes at kickoff so the record can't be quietly fixed afterwards.</p>
+  <p>On 1,218 held-out games from 2022 through 2026 it picked 66.2% of winners, about a point behind Vegas. Since going live this season it's one game behind them, and its log-loss (lower is better) is a little worse:</p>
+  <table>
+    <tr><th>2026 live, weeks 6–16</th><th>right</th><th>log-loss</th></tr>
+    <tr><td>Model</td><td>111 of 158</td><td>0.589</td></tr>
+    <tr><td>Vegas</td><td>112 of 158</td><td>0.580</td></tr>
+  </table>
+  <p>I also enter my own probability for every game, and the site grades me next to both.</p>
+  <p class="small"><a href="https://krishkalra19.github.io/nfl-predictor/">this week's picks</a></p>
+</article>
+
+<article id="vivarium">
+  <h2>Vivarium</h2>
+  <div class="meta">Browser · JavaScript, Three.js · Sept 2026–now · solo <span class="live" data-repo="vivarium" hidden></span></div>
+  <figure><img src="img/viv-brains3d.jpg" alt="Vivarium 3D jungle view beside a panel comparing brain and instinct animals" data-cap="Brain and instinct lineages competing in one world"></figure>
+  <p>An Amazon ecosystem simulation with eight species. Every animal has a small heritable genome, and nothing is scripted: population cycles, predator–prey swings and extinctions just happen. It also has an Arena mode where sixteen animals fight in a shrinking ring and you bet on a winner before the match.</p>
+  <p>The part I'm proudest of is the evolved brains. Any species can swap its hand-written instincts for a small neural network whose weights are its genes. There's no training, only survival. In a head-to-head world, evolved agouti brains ended up as 86% of the agouti population. Predator brains learned to over-hunt and wiped out their prey within a few minutes, so I made lunges expensive and misses tiring, and restraint started to get selected.</p>
+  <p>The engine never calls <code>Math.random</code>, so a seed always replays the same world. That's what makes the arena odds (200 simulated matches before each real one), the replays, and headless testing possible.</p>
+  <p class="small"><a href="https://krishkalra19.github.io/vivarium/">play it</a> · <a href="https://github.com/KrishKalra19/vivarium">source</a></p>
+</article>
+
+<article id="golden-reels">
+  <h2>Golden Reels</h2>
+  <div class="meta">Roblox · Luau · Dec 2026 · two developers, two Claude Code agents</div>
+  <figure><img src="img/gr-premiere.jpg" alt="A Roblox theater full of blocky audience members watching a western on screen" data-cap="The premiere: the screen replays the takes you actually shot."></figure>
+  <p>A tycoon game where you run an old-Hollywood film studio. You hire actors and a director, then shoot the movie yourself on a soundstage, picking camera, intensity and pacing for each scene and keeping your best take. Then you premiere it in your own theater, where the screen plays back what you filmed and the crowd reacts scene by scene. Reviews and the box office decide how much money you have for the next one.</p>
+  <p>The playback isn't video. Each take is stored as a keyframed timeline of the actors and camera, and the theater screen re-renders it in a viewport, following the recorded camera track. So the audience is reacting to the film you actually made, scene by scene.</p>
+  <p>Two of us built it in eleven days, each working with our own Claude Code agent. The agents worked in separate lanes (mine was the first session: tutorial, shooting, premiere, phone layout), landed work fast-forward-only on main, and posted claims and handoffs in a shared Slack channel so they wouldn't edit the same files. That held up across about 450 commits without lost work.</p>
+  <details>
+    <summary>More detail</summary>
+    <ul>
+      <li><b>Scoring is plain functions.</b> Critic and audience scores, and box-office decay, live in pure Luau modules with no Roblox APIs, so they're unit tested outside the engine. The suite is past 2,500 tests.</li>
+      <li><b>Nobody gets stuck on film one.</b> You start with $6,000 and earn nothing until your first premiere. Testers who hired four actors couldn't afford the theater. Now the server refuses a purchase that would leave you short of the cheapest path to a premiere, and suggests one that fits.</li>
+      <li><b>Measured onboarding.</b> Every tutorial step is a step in an analytics funnel, so we can see exactly where new players leave.</li>
+      <li><b>Four lots per server.</b> Each player gets a full studio lot, so servers cap at four and a fifth joiner gets sent elsewhere instead of standing around.</li>
+    </ul>
+  </details>
+  <div class="two">
+    <figure><img src="img/gr-gate.jpg" alt="The Golden Reels studio lot gate with marquee signs, palm trees and a soundstage" data-cap="Your studio lot: front gate, theater and soundstage" loading="lazy"><figcaption>The studio lot</figcaption></figure>
+    <figure><img src="img/gr-noir.jpg" alt="A noir film set at night" data-cap="One of the eight genres: noir" loading="lazy"><figcaption>Noir, one of eight genres</figcaption></figure>
   </div>
+  <p class="small"><a href="https://www.roblox.com/games/95141337160265">play on roblox</a> · <a href="https://krishkalra19.github.io/gamedev-studio-site/#/projects/golden-reels">devlog</a></p>
+</article>
 
-  <!-- ─────────── 01 ASTEROID MINER ─────────── -->
-  <section class="project" id="asteroid-miner">
-    <div class="phead"><span class="num">01</span><h2>Asteroid Miner</h2></div>
-    <p class="tagline">Sea of Thieves, but in space.</p>
-    <div class="meta">
-      <span class="chip status">In launch prep on Roblox</span>
-      <span class="chip">Product lead · 4-person team</span>
-      <span class="chip">Luau · Roblox Studio · Rojo · Git</span>
-      <span class="chip">Summer 2026 – present</span>
-    </div>
-    <div class="hero-shot"><img src="img/cover.jpg" alt="Asteroid Miner key art: an orange ship mining near a ringed purple planet" data-cap="Asteroid Miner key art"></div>
+<article id="music">
+  <h2>Fret Driller and Rhythm Reader</h2>
+  <div class="meta">Browser · vanilla JS, Web Audio · Oct 2026–now · solo <span class="live" data-repo="fret-driller" hidden></span></div>
+  <figure><img src="img/fret-jam.jpg" alt="Fretboard lighting up chord tones over a backing track" data-cap="Fret Driller's Jam page"></figure>
+  <p>Two practice tools I made for my own guitar playing. <a href="https://krishkalra19.github.io/fret-driller/">Fret Driller</a> drills the fretboard (find a note, name a note, scales, sequences) and keeps per-fret accuracy so it can quiz your weak spots more. It has a bass mode too. The page I use most is Jam: a synthesized band plays one of 23 tracks across 12 grooves, in any key, while the neck lights up the current chord's tones. Lately I added song forms, called key changes and a big-screen mode for playing along on a TV.</p>
+  <p><a href="rhythm-reader/">Rhythm Reader</a> is for sight-reading rhythms. You type a bar in shorthand like <code>q q [e e e] h.</code>, it engraves it like a method book, and plays it back with the count written under each note.</p>
+  <p class="small"><a href="https://github.com/KrishKalra19/fret-driller">fret driller source</a> · <a href="https://github.com/KrishKalra19/rhythm-reader">rhythm reader source</a></p>
+</article>
 
-    <div class="cols">
-      <div>
-        <h3>The product story</h3>
-        <p>Crew a ship, mine asteroids, get your haul home before space pirates take it, and reinvest in your base. I lead the team, and I own the home base, the tycoon economy and the fuel systems. The hardest part wasn't building features. It was deciding which ones to keep.</p>
-        <div class="story">
-          <div class="beat">
-            <h4>Finding the spine</h4>
-            <p>By mid-summer the sandbox build had <strong>about 20 systems and no real decision</strong> in the loop. A simpler build had a 10-slot hold and ore that's worth more the farther you fly. Together those force a "push further or bank it" choice every run. I called it: <strong>this is a mining-run game</strong>, and the tycoon is the floor that funds runs, not the point.</p>
-          </div>
-          <div class="beat">
-            <h4>Cutting with evidence</h4>
-            <p>An economy audit found that colonies cost <strong>750 credits and earned ~4,750/hr</strong>, while an Iron Extractor cost 2,000 and settled near 3,240/hr. Idle income beat actually playing. We cut colonies, the space bike and the asteroid anchor, shrank the generator ladder from 8 tiers to 4, and capped passive income clearly below what runs pay.</p>
-          </div>
-          <div class="beat">
-            <h4>Fair across progression</h4>
-            <p>The old pirate-raid penalty was a flat 3,000 credits: <strong>100% of a mid-game player's net worth, and 3% of a late-game player's</strong>. I replaced it with cargo-only loss, so you can lose the run but never the bank. Running dry far from home works the same way: a free emergency recall that costs your cargo.</p>
-          </div>
-          <div class="beat">
-            <h4>Onboarding last, on purpose</h4>
-            <p>Building a tutorial for a loop that isn't fun yet means building it twice, so onboarding waited until the run loop worked. It's now a <strong>guided first run in four beats: get to your ship, fill the hold, bank it, spend it</strong>, and then it stops mid-sentence and leaves the next decision to you. Each beat is a marker, never a gate, and nothing takes the camera, because Roblox players leave in the first thirty seconds. The success metric isn't "finished the tutorial." It's <strong>"started a second run voluntarily."</strong></p>
-          </div>
-          <div class="beat">
-            <h4>Decisions that don't rot</h4>
-            <p>Our planning doc mixed decisions with progress checkboxes, and <strong>seven of those checkboxes went stale in three weeks</strong>. Twice, someone rebuilt code that had already shipped. I replaced it with a design record of <strong>20-plus numbered, locked decisions</strong> that code and Slack threads cite by number. Status now lives only in the code and git, and a script fails if anyone adds progress markers back in.</p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h3>Engineering</h3>
-        <ul class="list">
-          <li><strong>Server-authoritative fuel.</strong> Both free and paid refueling run entirely on the server, which closed a client-side spoofing exploit. I also caught a manual-refuel setting that would have left ships <strong>permanently unable to refuel</strong>, and kept it off before it shipped.</li>
-          <li><strong>Fuel as a clock.</strong> The HUD shows distance home against estimated range, which calibrates itself from your real fuel burn, and turns red as the margin closes.</li>
-          <li><strong>A soft-lock nobody saw.</strong> Falling off the carrier landed players on 982 hidden backup parts, a ghost base with no spawn and no ship, so they never died and never respawned. I fixed it without deleting anything. That pass also cut shadow-casting parts from 79% to 40%, with no visible change.</li>
-          <li><strong>One HUD, measured.</strong> I moved nine separate screen UIs under one owner and docked seven floating ability buttons into one bar. A collision checker run at four screen sizes found 21 overlapping elements, including two I had just created.</li>
-          <li><strong>Four docking bugs, verified live.</strong> A velocity-reset trap, floor clipping on recall, over-anchoring 78 ship parts, and a network-ownership race on the seat.</li>
-          <li><strong>AI-native team workflow.</strong> Each teammate runs a Claude Code session against a shared repo synced to Studio via Rojo. Sessions write daily update files, and a bot posts them to our standup channel. Our build scripts refuse to run against a teammate's live place, so an automated pass can't damage someone else's game.</li>
-          <li><strong>Playtest-driven.</strong> We ran competitive playtests of comparable Roblox tycoon games to set priorities, and I keep a written log of every call and why we made it.</li>
-        </ul>
-        <div class="links">
-          <a class="btn" href="https://krishkalra19.github.io/gamedev-studio-site/#/" target="_blank" rel="noopener">Studio devlog ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="gallery">
-      <figure><img src="img/homebase.jpg" alt="" data-cap="Home base: the Space Carrier flight deck with the Ore Exchange and workshop" loading="lazy"><figcaption>Home base on the Space Carrier</figcaption></figure>
-      <figure><img src="img/pirates.jpg" alt="" data-cap="A pirate outpost nested in the craters of a field asteroid" loading="lazy"><figcaption>A pirate outpost</figcaption></figure>
-      <figure><img src="img/asteroid-field.jpg" alt="" data-cap="Field asteroids with visible ore deposits: 3 rock variants, 4 ore types" loading="lazy"><figcaption>Ore-bearing field asteroids</figcaption></figure>
-      <figure><img src="img/ship.jpg" alt="" data-cap="The player ship, docked at the recall station" loading="lazy"><figcaption>The ship at its recall dock</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ─────────── 02 VIVARIUM ─────────── -->
-  <section class="project" id="vivarium">
-    <div class="phead"><span class="num">02</span><h2>Vivarium</h2></div>
-    <p class="tagline">Nothing is scripted. Population cycles, predator–prey swings and extinctions all emerge.</p>
-    <div class="meta">
-      <span class="chip status">Live, plays in the browser</span>
-      <span class="chip">Solo</span>
-      <span class="chip">JavaScript · Three.js · Node · Neuroevolution</span>
-      <span class="chip">Sept – Nov 2026</span>
-      <span class="chip live" data-repo="vivarium" hidden></span>
-    </div>
-    <div class="pair">
-      <div class="hero-shot"><img src="img/viv-brains3d.jpg" alt="Vivarium 3D view beside the Evolved Brains panel comparing brain and instinct agoutis" data-cap="Mixed mode: brain and instinct lineages side by side, with live lineage and predation charts"></div>
-      <div class="hero-shot"><img src="img/arena-lobby.jpg" alt="Arena lobby: sixteen named animal contestants" data-cap="Arena mode: sixteen enter, one survives"></div>
-    </div>
-
-    <div class="cols">
-      <div>
-        <h3>Two modes, one engine</h3>
-        <p><strong>Vivarium</strong> is an open-ended Amazon ecosystem with eight species. Every animal is an individual with a heritable four-trait genome (mass, speed, sense, metabolism), and you can watch selection shift those traits over generations.</p>
-        <p><strong>Arena</strong> drops sixteen named animals into a shrinking ring. Before each match, it simulates 200 matches of that exact roster to give you the odds. You pick a winner, and afterwards a "Play of the Game" replays the most surprising moment. The fighters are cartoon animals with faces and signature moves, and the Arena now has touch controls and a phone layout.</p>
-        <ul class="list">
-          <li><strong>Real ecology, not magic numbers.</strong> Metabolism follows Kleiber's law (mass<sup>0.75</sup>), grazing uses a Holling type II response, carcasses feed the soil, and territory pressure sets local carrying capacity.</li>
-          <li><strong>Deterministic engine.</strong> It never calls <code>Math.random</code>, so a seed plus a roster always replays the same match. That one property is what makes the odds, the replays and headless balance testing in Node possible.</li>
-          <li><strong>Balancing as an optimization problem.</strong> Fixed-step tuning oscillated, because a 10% edge roughly triples a species' win rate. I switched to a stochastic-approximation tuner and added a hidden "form" roll, which finally converged.</li>
-          <li><strong>Damping a boom-bust.</strong> Ocelots and harpy eagles hunted even when full, overshot, and wiped out the agoutis and howlers about every 90 seconds. Now pursuit predators only hunt below 65% energy, and every species survives a headless 480-second run.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>By the numbers</h3>
-        <div class="stat-row" style="grid-template-columns:1fr 1fr;margin-top:0">
-          <div class="stat"><b>~1,900</b><span>animals simulated at a 10 ms frame (spatial hash, instanced meshes)</span></div>
-          <div class="stat"><b>200</b><span>simulated matches behind every pre-match odds board</span></div>
-          <div class="stat"><b>13</b><span>arena species, each with its own move (death roll, constrict, howl)</span></div>
-          <div class="stat"><b>0.75–1.25×</b><span>each species' share of wins vs. a fair share in balanced Pairs</span></div>
-        </div>
-        <div class="links" style="margin-top:24px">
-          <a class="btn primary" href="https://krishkalra19.github.io/vivarium/" target="_blank" rel="noopener">Play it ↗</a>
-          <a class="btn" href="https://github.com/KrishKalra19/vivarium" target="_blank" rel="noopener">Source</a>
-        </div>
-      </div>
-    </div>
-    <div class="cols" id="vivarium-brains">
-      <div>
-        <h3>Evolved brains</h3>
-        <p>Any animal can trade its hand-tuned instincts for a small neural network. A herbivore senses 16 things: where the nearest threat, food and kin are and how close, plus crowding, its own energy, age, whether it can breed, and two memory values. These feed 8 tanh hidden units, which drive 6 outputs: turn, throttle, head down to eat, breed, and the two memory values, which loop back as inputs. Predators get their own wiring with 19 inputs (their target and a backup prey, each with catch odds and size, rival predators, strike range) and decide when to lunge and when to switch prey.</p>
-        <p>The weights are the genome. They mutate at birth and selection does the rest. There's no gradient descent: a brain survives only if the animal carrying it eats, escapes and breeds.</p>
-        <div class="story">
-          <div class="beat">
-            <h4>A fair A/B test</h4>
-            <p>Mixed mode runs instinct and brain lineages side by side in one world, and each lineage has its own immigration floor, so a crash can't hand the other side a free win. Brains start wired to copy instinct plus noise, so the comparison starts at parity. After <strong>25 generations of evolution, evolved agouti brains took 86% of the agouti population</strong> when dropped back in against instinct. They bred at lower energy than instinct does. Across the other herbivores, brains won for howlers and tapirs, and capybaras still did better on instinct.</p>
-          </div>
-          <div class="beat">
-            <h4>Brains that over-hunt</h4>
-            <p>Predator brains learned to out-hunt instinct and wiped out the small prey within about 200 seconds. Rather than add a rule, I made hunting cost more for both lineages: a lunge burns 10× normal energy and a miss means a 15-second rest. Over-hunters starve, so restraint gets selected. I swept 11 settings on a seeded test harness. At the chosen one, <strong>4 of 5 seeds keep every prey species alive while brain predators hold 49–89% of the predators</strong>. Settings strong enough to pass the fifth starved the predators down to the immigration floor, so I took the 4 of 5.</p>
-          </div>
-          <div class="beat">
-            <h4>Instinct stays the control</h4>
-            <p>All of this is gated off in pure Instinct mode. A seeded Instinct run produces <strong>the same state hash before and after every brain change</strong>, so the original ecology is still there to compare against.</p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h3>Brains by the numbers</h3>
-        <div class="stat-row" style="grid-template-columns:1fr 1fr;margin-top:0">
-          <div class="stat"><b>16 → 8 → 6</b><span>herbivore network: sensors, tanh hidden units, outputs (predators: 19 → 8 → 7)</span></div>
-          <div class="stat"><b>86%</b><span>agouti population held by evolved brains vs. instinct</span></div>
-          <div class="stat"><b>4 of 5</b><span>seeded test runs with no prey extinction and brains holding 49–89% of predators</span></div>
-          <div class="stat"><b>4.5 ms</b><span>sim step with all 8 species on brains, about 2,290 animals</span></div>
-        </div>
-        <ul class="list" style="margin-top:24px">
-          <li><strong>See inside it.</strong> The Specimen inspector shows any animal's network live, with its biggest changes from the starting wiring, and a guided tour explains what evolved.</li>
-          <li><strong>Save and replay.</strong> Gene banks export to JSON, so an evolved population can be loaded and challenged again later.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="cols" id="vivarium-research">
-      <div>
-        <h3>From game to research instrument</h3>
-        <p class="mono">Nov – Dec 2026 · on a branch, not in the live build yet</p>
-        <p>Next I turned Vivarium into a tool for studying behaviour. Runs now replay bit-for-bit from a seed. Every animal's life, behaviour and feeding bouts can be logged. Experiments run headless in Node, with controls and paired seeds. Every new switch is off by default, and a fingerprint check confirms that default runs haven't changed by a single bit.</p>
-        <div class="story">
-          <div class="beat">
-            <h4>Do evolved foragers follow the marginal value theorem?</h4>
-            <p>Foraging theory predicts that an animal should leave a patch earlier, with more food still on it, when the habitat around it is rich. <strong>The evolved brains do this, in every species</strong>: paired over six seeds, every 95% interval for rich-minus-poor excludes zero. A transplant test showed the response is plastic, not fixed. It's partly mechanical: an unevolved control already shows a noisy version in some worlds. Evolution made it reliable in every seed, and in howlers created it. They actively walk away from food that's still there, and predation risk doesn't make them more cautious, even right after they sense a threat. The cue they use is visible food quality: with the same animals placed in both habitats, it carries 62–97% of the difference in their decision to leave. But hiding it barely changes how much food they leave behind, so most of the habitat effect on giving-up densities comes from the landscape, not from that decision.</p>
-          </div>
-          <div class="beat">
-            <h4>A null result I kept</h4>
-            <p>Real prey scan less in bigger groups (the "many-eyes" effect). After seven pilots plus evolvability and selection tests, <strong>it never evolves here</strong>. These networks don't evolve proactive scanning at all. Vigilance evolves <em>down</em>, because every second with the head up costs food.</p>
-          </div>
-          <div class="beat">
-            <h4>Every trap became a lesson</h4>
-            <p>Counting walking as vigilance faked a many-eyes effect, and a reversed one in capybaras. Immortal-time bias made a little vigilance look optimal. Group size was confounded with food. I caught each one before it reached a conclusion, and two of them are now classroom case studies built on the simulation's own data.</p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h3>A field-methods classroom</h3>
-        <div class="stat-row" style="grid-template-columns:1fr 1fr;margin-top:0">
-          <div class="stat"><b>4</b><span>field methods, each scored against ground truth no real field site has</span></div>
-          <div class="stat"><b>51</b><span>experiment cycles, each logged with its result</span></div>
-          <div class="stat"><b>6</b><span>paired seeds behind the foraging result</span></div>
-          <div class="stat"><b>0</b><span>bits changed in default runs (fingerprint-checked after every change)</span></div>
-        </div>
-        <ul class="list" style="margin-top:24px">
-          <li><strong>The Field tab.</strong> Students practice <strong>focal sampling</strong> (graded with Cohen's κ and a confusion table that separates observer error from sampling error), <strong>scan sampling</strong>, and <strong>feeding trays</strong> that measure giving-up densities in rich and poor habitat, with a prediction made before the data comes in. <strong>Mark–recapture</strong> estimates population size and shows how a long gap between sessions breaks the closed-population assumption.</li>
-          <li><strong>One link per class.</strong> A seeded class link gives every student the same world. A fixed-step clock keeps linked worlds identical across machines. Students export CSVs, and a class results page pools them into one answer.</li>
-          <li><strong>Ready to teach.</strong> One-page handouts with instructor answers for each method, and a quick-start that gets an instructor to a first lab in 10 minutes. Text meets WCAG AA contrast in both themes, and every Field method has its own how-to text. It runs the same in Chromium, Firefox and WebKit (Safari's engine), at desktop and phone sizes. The next step is one real classroom trial.</li>
-          <li><strong>Two sessions, one branch.</strong> A cloud Claude Code session ran the experiments while a local one built the classroom UI. A file-ownership table and a shared log kept them out of each other's way.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 03 FOOTBALL ─────────── -->
-  <section class="project" id="football">
-    <div class="phead"><span class="num">03</span><h2>ISFL Football GM</h2></div>
-    <p class="tagline">A franchise-mode GM game I first wrote in high school and keep rebuilding.</p>
-    <div class="meta">
-      <span class="chip status">Live, plays in the browser</span>
-      <span class="chip">Solo</span>
-      <span class="chip">Java → React · Vite</span>
-      <span class="chip">2023 – 2026</span>
-      <span class="chip live" data-repo="isfl-football-sim" hidden></span>
-    </div>
-
-    <div class="cols" style="margin-top:8px">
-      <div>
-        <div class="hero-shot"><img style="aspect-ratio:4/3;object-position:top" src="img/football-roster.jpg" alt="ISFL roster screen with pixel-art player avatars, ratings and salary cap" data-cap="Taking over a franchise: ratings, age curves, contracts and the cap"></div>
-      </div>
-      <div>
-        <h3>How it grew</h3>
-        <div class="timeline">
-          <div class="tl"><span class="when">Jun 2023 · v1.0 · Java</span><b>Initial launch</b><p>You're the GM of a six-player roster. Your team's overall rating drives wins, and you improve it through the draft and free agency.</p></div>
-          <div class="tl"><span class="when">Oct 2023 · v1.1</span><b>Aging and development</b><p>Players improve toward their prime and decline after it, with ramps that steepen with distance from that peak.</p></div>
-          <div class="tl"><span class="when">Jan 2024 · v1.2</span><b>Contracts and the salary cap</b><p>Every four seasons, players ask for new deals based on age, position and rating. I also moved the schedule and playoffs to an NFL-style format.</p></div>
-          <div class="tl now"><span class="when">Aug 2026 · React rebuild</span><b>A real web game</b><p>Added draft scouting with multiple picks, trades, injuries, a bench, hidden potential and breakout growth, a playoff bracket, season awards, a Hall of Fame, GM firing, save/load and procedural pixel avatars.</p></div>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://krishkalra19.github.io/isfl-football-sim/" target="_blank" rel="noopener">Play it ↗</a>
-          <a class="btn" href="https://github.com/KrishKalra19/isfl-football-sim" target="_blank" rel="noopener">React source</a>
-          <a class="btn" href="https://github.com/KrishKalra19/FOOTBALLGM" target="_blank" rel="noopener">Java original</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 04 MUSIC ─────────── -->
-  <section class="project" id="music">
-    <div class="phead"><span class="num">04</span><h2>Music tools</h2></div>
-    <p class="tagline">Small tools I built because I wanted them for my own practice.</p>
-    <div class="duo">
-      <article class="card">
-        <img src="img/rhythm.jpg" alt="Rhythm Reader: an engraved rhythm exercise in 3/4 with count labels" data-cap="Rhythm Reader: exercise No. 16, simple triple metre">
-        <div class="body">
-          <span class="mono">Live · single HTML file · Web Audio</span>
-          <h3>Rhythm Reader</h3>
-          <span class="live-line" data-repo="rhythm-reader" hidden></span>
-          <p>A rhythm-reading trainer styled like an engraved method book. Drag notes into bars, or type them in shorthand (<code>q q [e e e] h.</code>), then play them back. A red "pencil" follows each note with the count written underneath.</p>
-          <p>It covers simple and compound metres, triplets, ties, dotted values and rests. It has five instrument voices, four metronome clicks, a count-in, subdivision and repeat.</p>
-          <div class="links"><a class="btn primary" href="rhythm-reader/" target="_blank" rel="noopener">Try it ↗</a><a class="btn" href="https://github.com/KrishKalra19/rhythm-reader" target="_blank" rel="noopener">Source</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <img src="img/fret-jam.jpg" alt="Fret Driller Jam page: C chord tones lit by degree across the neck, next chord D7" data-cap="Jam: chord tones by degree (root, 3rd, 5th) over a backing band, with the next chord previewed">
-        <div class="body">
-          <span class="mono">Live · vanilla JS · Web Audio</span>
-          <h3>Fret Driller</h3>
-          <span class="live-line" data-repo="fret-driller" hidden></span>
-          <p>It started as drills for learning the guitar fretboard and is now a backing band for jamming, with the drills on the side. <strong>Find the note</strong> and <strong>Name the note</strong> quiz you on positions. <strong>Sequences</strong> has you play a melody in order, with an optional strict mode that checks the octave and keeps you in one position. <strong>Scale patterns</strong> covers 12 scales and modes in every key, played up, down, in thirds or in groups.</p>
-          <p><strong>Explore</strong> maps any scale or arpeggio across all 24 frets and can overlay a second scale for comparison. It tracks accuracy and speed for every fret and shows them as a heatmap. The note drills bring up your weak spots more often.</p>
-          <p>It also has a <strong>bass mode</strong>: a 4-string neck with its own stats and best times. Ranks come from lifetime correct answers on each instrument, and the whole app has a Jedi/Sith theme.</p>
-          <p><strong>Jam</strong> is a synthesized backing band that loops a chord progression you can edit, while the fretboard lights up the current chord's tones by degree and previews the next chord. A chord parser handles common jazz and pop symbols with correct spelling.</p>
-          <p>Jam now has 23 blues, jazz and rock/pop tracks, 12 grooves (including 12/8 blues, reggae and a 3/4 waltz) and five chord sounds, from e-piano to strummed guitar. The presets are written in Roman numerals, so any track plays in any key, and a <strong>key cycle</strong> can move it around the circle of fourths every few loops. That turns one progression into practice in all twelve keys. Custom progressions save to <strong>My tracks</strong>.</p>
-          <p>Jam is now the home page, and the drills and Stats sit under one <strong>Practice</strong> tab. The newest features are for playing with other people. A typed track can be a <strong>song form</strong> with verse and chorus sections. A key change can be <strong>called</strong> while the band plays: it lands on the next section, bar or chord, with a banner and a countdown. <strong>1 2 3</strong> mute the drums, bass or chords so someone can take that part, and a <strong>big screen</strong> view puts the chords on a TV. The bass got a mid-range layer so it doesn't vanish on laptop and TV speakers.</p>
-          <p>Under the hood there's now a Node test suite of 139 tests that checks every Jam preset in every key. The same hardening pass fixed a Bossa track that crashed Jam in D♭ and A♭, made damaged saves load without losing the good data, and stopped pages scrolling sideways on 320&nbsp;px phones.</p>
-          <div class="links"><a class="btn primary" href="https://krishkalra19.github.io/fret-driller/" target="_blank" rel="noopener">Try it ↗</a><a class="btn" href="https://github.com/KrishKalra19/fret-driller" target="_blank" rel="noopener">Source</a></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ─────────── 05 NFL PREDICTOR ─────────── -->
-  <section class="project" id="nfl">
-    <div class="phead"><span class="num">05</span><h2>NFL Predictor</h2></div>
-    <p class="tagline">Win probabilities for every game, built only on what's known before kickoff.</p>
-    <div class="meta">
-      <span class="chip status">Live, new picks each week</span>
-      <span class="chip">Python · PyTorch · scikit-learn · pandas</span>
-      <span class="chip">Oct 2026</span>
-    </div>
-
-    <div class="cols" style="margin-top:8px">
-      <div>
-        <h3>The model, and the benchmark it doesn't beat</h3>
-        <p>A five-model ensemble (logistic regression, ridge margin, gradient boosting and two neural networks) gives each game a win probability. Every feature uses only data from before kickoff. <strong>Vegas lines are a benchmark, never an input.</strong></p>
-        <p>On 1,218 held-out games (2022 through 2026 week 5) it picked 66.2% of winners. That's 2.3 points better than Elo and 11 better than always picking the home team, but about a point behind Vegas, which it beat only in 2024 (71.9% vs. 70.5%).</p>
-        <ul class="list">
-          <li><strong>Lean Vegas when they disagree.</strong> In the 170 held-out games where the two picked different winners, Vegas was right 53.5% of the time and the model 45.9%. So the model's job is to rank confidence and flag games, not to overrule the market.</li>
-          <li><strong>Pregame roster ratings.</strong> Each player is rated by recency-weighted snap share, with a draft-pick prior for rookies, then summed over the active roster before kickoff. That's how injuries and roster turnover reach the model. Starting-QB features carried the most unique value.</li>
-          <li><strong>Overfitting was the main problem.</strong> With about 250 features and only 2,000–3,000 training games, the first networks overfit within about five epochs. An L2 penalty and input dropout stabilized them, and after that the MLP tied logistic regression: the signal is mostly linear.</li>
-          <li><strong>Runs itself every week.</strong> Scheduled jobs pull fresh nflverse data, rebuild the roster ratings, retrain all five models and publish new picks on Sunday, Tuesday and Thursday mornings, plus a Friday-evening run after the final injury reports. Each prediction freezes at kickoff, and the model only trains on weeks before the one it's predicting, so the live record can't be quietly revised.</li>
-          <li><strong>Me vs. the model vs. Vegas.</strong> I file my own probability for every game before kickoff, and the public page grades my picks next to the model's and Vegas's, so I find out whether my gut adds anything. A week-by-week table shows each side's record and log-loss. Others can now sign in and file picks on the site too, and a leaderboard grades each person's log-loss against the model on the same games.</li>
-          <li><strong>Ratings and playoff odds.</strong> A Kalman filter rates every team with an uncertainty band, and 10,000 simulations of the rest of the season give playoff, division and #1-seed odds on a weekly rankings page.</li>
-          <li><strong>Tests that catch leaks.</strong> A leakage test suite checks that a week's features come out identical whether or not later results exist. It caught two league-wide averages that had been computed over the whole dataset, future seasons included. Both now use only earlier games. Re-scored, the held-out numbers barely moved (66.3% to 66.2%, log-loss 0.6242 to 0.6244), and the corrected figures are the ones shown here.</li>
-          <li><strong>Scored once.</strong> Models were tuned on 2018–21 and evaluated a single time on 2022–26. Dev and held-out log-loss matched (0.623 vs. 0.624), so model selection didn't overfit.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Held-out results</h3>
-        <div class="stat-row" style="grid-template-columns:1fr 1fr;margin-top:0">
-          <div class="stat"><b>66.2%</b><span>winners picked (Vegas 67.4%, Elo 63.9%, home team 55.0%)</span></div>
-          <div class="stat"><b>0.624</b><span>log-loss (Vegas 0.610, Elo 0.635, home team 0.688)</span></div>
-        </div>
-        <table class="calib">
-          <caption>Confidence means what it says</caption>
-          <thead><tr><th>Model confidence</th><th>Games</th><th>Picked right</th></tr></thead>
-          <tbody>
-            <tr><td>50–55%</td><td>242</td><td>54.5%</td></tr>
-            <tr><td>55–60%</td><td>261</td><td>63.7%</td></tr>
-            <tr><td>60–65%</td><td>216</td><td>63.7%</td></tr>
-            <tr><td>65–70%</td><td>168</td><td>68.3%</td></tr>
-            <tr><td>70–75%</td><td>150</td><td>73.3%</td></tr>
-            <tr><td>75%+</td><td>181</td><td>81.2%</td></tr>
-          </tbody>
-        </table>
-        <div class="links" style="margin-top:24px">
-          <a class="btn primary" href="https://krishkalra19.github.io/nfl-predictor/" target="_blank" rel="noopener">This week's picks ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── EXPERIENCE ─────────── -->
-  <section id="experience">
-    <div class="section-title"><span class="num">06</span><h2>Experience</h2></div>
-    <div class="exp">
-      <div class="exp-row">
-        <div class="when">Aug 2026 – present</div>
-        <div><h3>Teaching Assistant, Computer Networks</h3><div class="org">Boston College · Newton, MA</div>
-        <p>I hold office hours and grade assignments for 40 students. I built a grading script that flags the location and type of each error, which cut my grading time per assignment from 6+ hours to about 1. I still review every submission and write the feedback myself.</p></div>
-      </div>
-      <div class="exp-row">
-        <div class="when">Aug 2026 – present</div>
-        <div><h3>Student Leader, Complex Problems</h3><div class="org">Boston College · Newton, MA</div>
-        <p>Complex Problems is a 6-credit freshman course on corporations and climate change. With another senior, I lead a 9-student reflection section, plan sessions with the course's two professors in a weekly leadership seminar, and act as a BC Link: a go-to resource for those freshmen in their first semester.</p></div>
-      </div>
-      <div class="exp-row">
-        <div class="when">Jun – Aug 2026</div>
-        <div><h3>Software Engineer Intern</h3><div class="org">Northrop Grumman · Mission Systems · Annapolis, MD</div>
-        <p>I built a Python tool that uses an LLM API to turn plain-English scenario descriptions into structured JSON, which fills a custom AFSIM template to generate and run simulations. It replaced hand-coded scenario scripting with a conversational terminal interface and cut scenario setup from a couple of hours to minutes. I owned it end to end.</p></div>
-      </div>
-      <div class="exp-row">
-        <div class="when">Jun – Aug 2025</div>
-        <div><h3>Systems Engineer Intern</h3><div class="org">Northrop Grumman · Annapolis, MD</div>
-        <p>I designed a Telegraf and PostgreSQL data pipeline with a Grafana dashboard for real-time visualization. I validated it by generating mock protobuf sensor data in Python.</p></div>
-      </div>
-      <div class="exp-row">
-        <div class="when">Jun – Aug 2024</div>
-        <div><h3>Camp Leader</h3><div class="org">Howard County Recreation &amp; Parks</div>
-        <p>I planned activities with the counseling team and taught kids ages 6–13 kayaking, canoeing, archery and fishing.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── ABOUT ─────────── -->
-  <section id="about">
-    <div class="section-title"><span class="num">07</span><h2>About</h2></div>
-    <div class="about">
-      <div>
-        <p>I'm from Clarksville, Maryland, and I'm a senior at <strong>Boston College</strong> studying computer science, with minors in <strong>finance</strong> and <strong>philosophy</strong>. Before BC, I went to Gilman School in Baltimore, where I was an American Computer Science League finalist.</p>
-        <p>Most of what's on this page started as a game I wanted to play or a tool I wanted to use. I've learned the most from the part after the first version: playtesting it, finding what's actually fun, and cutting the rest.</p>
-        <p>I'm looking for <strong>product and software roles</strong>.</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Education</dt><dd>Boston College, BA Computer Science, May 2027 · GPA 3.7</dd></div>
-        <div><dt>Languages</dt><dd>Python, JavaScript, Java, Luau, SQL</dd></div>
-        <div><dt>Tools</dt><dd>React, Three.js, Node, Roblox Studio, Rojo, Git, PostgreSQL, Grafana, LaTeX, Vim</dd></div>
-        <div><dt>AI</dt><dd>Claude Code, MCP, Ollama local LLMs</dd></div>
-        <div><dt>Campus</dt><dd>Computer Science Society, South Asian Association, 4Boston volunteering, intramural flag football</dd></div>
-      </dl>
-    </div>
-  </section>
-
-</div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <h2>Let's talk.</h2>
-    <p>The fastest way to reach me is email. I'm happy to walk through any of these projects, or the calls behind them.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:krishkalra.119@gmail.com">krishkalra.119@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/krish-kalra-890222288/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/KrishKalra19" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="resume.pdf?v=2026-10-25" target="_blank" rel="noopener">Resume</a>
-    </div>
-    <div class="small">© 2026 Krish Kalra</div>
+<article id="asteroid-miner">
+  <h2>Asteroid Miner</h2>
+  <div class="meta">Roblox · Luau, Rojo · Summer–Fall 2026 · team lead, four people · on hold</div>
+  <figure><img src="img/cover.jpg" alt="An orange ship mining near a ringed purple planet" data-cap="Asteroid Miner key art"></figure>
+  <p>A co-op space-mining game: fly out, fill the hold, and get home before pirates or an empty tank take the haul. I led the team and owned the home base, economy and fuel systems.</p>
+  <p>The useful part of this project for me was learning to cut. By midsummer the game had about twenty systems and no real decision in the loop. A 10-slot hold plus ore that pays more the farther you fly gave every run a "push on or bank it" choice, so we built around that and cut the rest. An economy audit showed colonies earning about 4,750 credits an hour on a 750-credit buy, more than actually playing, so colonies went too.</p>
+  <p>We put it on hold in November. It's a big game for a small team, and Golden Reels showed us we learn more from shipping smaller things fast. A lot of its code (save data, server-checked economy, the Studio test tools) carried over.</p>
+  <details>
+    <summary>More detail</summary>
+    <ul>
+      <li><b>Losing a run, not the bank.</b> Pirate raids used to cost a flat 3,000 credits, which was everything a mid-game player had and nothing to a late-game one. I changed it so you lose only your cargo.</li>
+      <li><b>Fuel moved to the server.</b> Refueling ran on the client, which was exploitable. Moving it server-side fixed that, and along the way I caught a setting that would have left ships permanently unable to refuel.</li>
+      <li><b>A design record instead of a checklist.</b> Our planning doc mixed decisions with progress checkboxes; seven went stale in three weeks and people rebuilt code that already existed. I replaced it with numbered, locked decisions that code and Slack cite by number.</li>
+    </ul>
+  </details>
+  <div class="two">
+    <figure><img src="img/homebase.jpg" alt="" data-cap="Home base on the Space Carrier" loading="lazy"><figcaption>Home base</figcaption></figure>
+    <figure><img src="img/asteroid-field.jpg" alt="Field asteroids with visible ore deposits" data-cap="Field asteroids with visible ore: 3 rock variants, 4 ore types" loading="lazy"><figcaption>Asteroids you mine</figcaption></figure>
   </div>
+</article>
+
+<article id="football">
+  <h2>ISFL Football GM</h2>
+  <div class="meta">Java, then React · 2023–2026 · solo <span class="live" data-repo="isfl-football-sim" hidden></span></div>
+  <figure><img src="img/football-roster.jpg" alt="Roster screen with pixel-art players, ratings and salary cap" data-cap="Roster, contracts and the cap" style="aspect-ratio:16/9;object-fit:cover;object-position:top"></figure>
+  <p>A franchise-mode football GM game I first wrote in Java in high school. Over three years it picked up aging curves, contracts and a salary cap, and an NFL-style schedule. This summer I rebuilt it as a web game with a scouted draft, trades, injuries, hidden potential, playoffs, awards, a Hall of Fame, and the chance to get fired.</p>
+  <p class="small"><a href="https://krishkalra19.github.io/isfl-football-sim/">play it</a> · <a href="https://github.com/KrishKalra19/isfl-football-sim">source</a> · <a href="https://github.com/KrishKalra19/FOOTBALLGM">java original</a></p>
+</article>
+
+<h3 id="experience">work</h3>
+<ul class="jobs">
+  <li><span class="small when">Aug–Dec 2026</span>Teaching Assistant, Computer Networks, Boston College
+    <p>Office hours and grading for 40 students. I wrote a script that finds where each submission breaks and why, which cut grading from 6+ hours an assignment to about one. I still read every submission and wrote the feedback myself.</p></li>
+  <li><span class="small when">Aug–Dec 2026</span>Student Leader, Complex Problems, Boston College
+    <p>With another senior, I ran a reflection section of nine freshmen in a six-credit course on corporations and climate change.</p></li>
+  <li><span class="small when">Summer 2026</span>Software Engineer Intern, Northrop Grumman Mission Systems
+    <p>Built a Python tool that turns a plain-English scenario description into JSON for an AFSIM template, then runs the simulation. Setting up a scenario went from a couple of hours of scripting to a few minutes.</p></li>
+  <li><span class="small when">Summer 2025</span>Systems Engineer Intern, Northrop Grumman
+    <p>Built a Telegraf and PostgreSQL pipeline with a Grafana dashboard for live sensor data, tested with mock protobuf data.</p></li>
+  <li><span class="small when">Summer 2024</span>Camp Leader, Howard County Recreation &amp; Parks
+    <p>Taught kids 6 to 13 kayaking, canoeing, archery and fishing.</p></li>
+</ul>
+
+<h3 id="about">about</h3>
+<p>I grew up in Clarksville, Maryland and went to Gilman in Baltimore, where I was an ACSL finalist. At BC I'm in the Computer Science Society and the South Asian Association, volunteer with 4Boston, and play intramural flag football. GPA 3.7.</p>
+<p>Day to day I write Python, JavaScript, Java and Luau, and I use Claude Code for most of it.</p>
+
+<footer class="small">
+  <p>Email is the best way to reach me: <a href="mailto:krishkalra.119@gmail.com">krishkalra.119@gmail.com</a>.</p>
+  <p>Last updated January 2027.</p>
 </footer>
+
+</main>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><p></p></div>
 
 <script>
 (function () {
-  var root = document.documentElement;
-  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  document.getElementById('theme').addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = dark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-
   var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
   document.querySelectorAll('img[data-cap]').forEach(function (img) {
     img.addEventListener('click', function () {
@@ -631,15 +232,14 @@ footer .small { margin-top: 48px; font-size: 13px; color: var(--faint); }
   lb.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
-  // Live repo activity. Fails soft: labels stay hidden without data or when a repo has been quiet 30+ days.
+  // Recent commit activity from data/projects.json (refreshed daily by a GitHub Action). Hidden if quiet 30+ days.
   fetch('data/projects.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.repos) return;
     document.querySelectorAll('[data-repo]').forEach(function (el) {
       var r = d.repos[el.dataset.repo]; if (!r) return;
       var days = Math.floor((Date.now() - new Date(r.updated)) / 864e5); if (days > 30) return;
-      var when = days < 1 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
-      el.textContent = 'Updated ' + when + (r.commits30d > 1 ? ' · ' + r.commits30d + ' commits this month' : '');
-      el.title = 'Latest: ' + r.latest;
+      el.textContent = '· updated ' + (days < 1 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago');
+      el.title = 'Latest commit: ' + r.latest;
       el.hidden = false;
     });
   }).catch(function () {});
