@@ -47,3 +47,11 @@ Each update records where every source project stood, so the next update only lo
 - Fret Driller: `ff06f2c` (2026-11-25). Jam now 23 tracks, 12 grooves, any key, song forms, big-screen mode.
 - Vivarium: main unchanged since `f794f0e`; the research/classroom loop is on a branch, not mentioned.
 - Launch a Firework: mentioned in "now" only.
+
+## 2027-01-02
+
+- NFL Predictor (private repo, public page only): `6aac28c` (2027-01-01). Live record now covers weeks 6–16 from docs/data/live_log.csv: model 111/158, log-loss 0.589; Vegas 112/158, 0.580. Counted the way the public page does: only games with a Vegas line (NE–KC in week 15 has none), and the BAL–PIT tie counts in log-loss but not in right/wrong. The 2026-12-21 entry's 143 included that tie; the decided count was 142. Week 17 is in progress, so it's left out. REPORT.md still 2026-10-26, held-out numbers unchanged.
+- gamedev-studio-site: `e761923` (2026-12-21). Golden Reels, the fireworks game and the Asteroid Miner hold were already covered by the redesign; no change.
+- Vivarium: main still `f794f0e`; the research/classroom loop is still on a branch (`62b274a`, 2026-12-12), not mentioned.
+- Fret Driller `ff06f2c`, Rhythm Reader `4a3d7f1`, isfl-football-sim `5949409`: no change.
+- Merged main into the open `site-update/2026-11-05` branch and kept the redesign's copy wherever the two conflicted. The Oct 31 – Dec 12 write-ups on that branch were for the old layout and are not carried over.

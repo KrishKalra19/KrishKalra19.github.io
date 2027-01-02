@@ -112,11 +112,11 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="meta">Python · scikit-learn, PyTorch · Oct 2026–now</div>
   <figure><img src="img/nfl-docket.jpg" alt="Game cards for week 15 of 2026 showing the model's pick, confidence, reasons and a WON or LOST stamp" data-cap="Week 15 of 2026 on the live site: each game's pick, confidence and reasons, stamped after the final score"></figure>
   <p>Win probabilities for every NFL game, using only what's known before kickoff. It's an ensemble of five models, with Vegas lines kept out as a benchmark rather than an input. It retrains itself a few times a week, and each prediction freezes at kickoff so the record can't be quietly fixed afterwards.</p>
-  <p>On 1,218 held-out games from 2022 through 2026 it picked 66.2% of winners, about a point behind Vegas. Since going live this season it's been about even with them:</p>
+  <p>On 1,218 held-out games from 2022 through 2026 it picked 66.2% of winners, about a point behind Vegas. Since going live this season it's one game behind them, and its log-loss (lower is better) is a little worse:</p>
   <table>
-    <tr><th>2026 live, weeks 6–15</th><th>right</th><th>log-loss</th></tr>
-    <tr><td>Model</td><td>99 of 143</td><td>0.592</td></tr>
-    <tr><td>Vegas</td><td>98 of 143</td><td>0.588</td></tr>
+    <tr><th>2026 live, weeks 6–16</th><th>right</th><th>log-loss</th></tr>
+    <tr><td>Model</td><td>111 of 158</td><td>0.589</td></tr>
+    <tr><td>Vegas</td><td>112 of 158</td><td>0.580</td></tr>
   </table>
   <p>I also enter my own probability for every game, and the site grades me next to both.</p>
   <p class="small"><a href="https://krishkalra19.github.io/nfl-predictor/">this week's picks</a></p>
@@ -213,7 +213,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule);
 
 <footer class="small">
   <p>Email is the best way to reach me: <a href="mailto:krishkalra.119@gmail.com">krishkalra.119@gmail.com</a>.</p>
-  <p>Last updated December 2026.</p>
+  <p>Last updated January 2027.</p>
 </footer>
 
 </main>
